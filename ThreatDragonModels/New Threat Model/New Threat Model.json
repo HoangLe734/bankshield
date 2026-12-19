@@ -1,461 +1,807 @@
 {
-  "version": "2.6.2",
+  "version": "2.1.2",
   "summary": {
-    "title": "BankShield",
+    "title": "BankShield STRIDE",
     "owner": "Le Ba Khanh Hoang",
-    "description": "STRIDE threat model for BankShield web application.",
+    "description": "STRIDE threat model of the BankShield mini online bank (Flask + SQLite).",
     "id": 0
   },
   "detail": {
-    "contributors": [],
+    "contributors": [
+      {
+        "name": "Le Ba Khanh Hoang"
+      }
+    ],
     "diagrams": [
       {
-        "version": "2.6.2",
-        "title": "BankShield STRIDE",
-        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
-        "diagramType": "STRIDE",
         "id": 0,
+        "title": "BankShield data flow diagram",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.1.2",
         "cells": [
           {
             "position": {
-              "x": 820,
-              "y": 50
+              "x": 680,
+              "y": 40
             },
             "size": {
-              "width": 260,
-              "height": 170
+              "width": 340,
+              "height": 200
             },
             "attrs": {
-              "headerText": {
+              "label": {
                 "text": "Application | Database"
+              },
+              "text": {
+                "text": "Application | Database"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 2,
+                "strokeDasharray": "7 5"
               }
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "1b5fffe0-c640-4df4-93a0-41f2fb76cf2b",
-            "zIndex": 0,
+            "zIndex": 1,
+            "id": "716b9973-d013-4537-8a2d-09ba4f9a0cf0",
             "data": {
-              "type": "tm.BoundaryBox",
+              "type": "tm.Boundary",
               "name": "Application | Database",
               "description": "",
-              "isTrustBoundary": true
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
             }
           },
           {
             "position": {
-              "x": 820,
-              "y": 350
+              "x": 680,
+              "y": 400
             },
             "size": {
-              "width": 260,
-              "height": 190
+              "width": 340,
+              "height": 230
             },
             "attrs": {
-              "headerText": {
+              "label": {
                 "text": "Application | Operating system"
+              },
+              "text": {
+                "text": "Application | Operating system"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 2,
+                "strokeDasharray": "7 5"
               }
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "6dd5fadb-e9c3-4556-ad6a-727f8ad7c561",
-            "zIndex": 0,
+            "zIndex": 1,
+            "id": "68a3a054-c233-4e78-a731-c327703ba1e3",
             "data": {
-              "type": "tm.BoundaryBox",
+              "type": "tm.Boundary",
               "name": "Application | Operating system",
               "description": "",
-              "isTrustBoundary": true
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 2,
+                "strokeDasharray": "7 5",
+                "targetMarker": {
+                  "name": ""
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-curve",
+            "zIndex": 1,
+            "id": "82238fd0-747a-4620-b9ff-1c38bf88c316",
+            "width": 200,
+            "height": 100,
+            "connector": "smooth",
+            "vertices": [],
+            "source": {
+              "x": 270,
+              "y": 60
+            },
+            "target": {
+              "x": 270,
+              "y": 640
+            },
+            "labels": [
+              {
+                "position": {
+                  "distance": 0.04
+                },
+                "attrs": {
+                  "label": {
+                    "text": "Internet | Application"
+                  }
+                }
+              }
+            ],
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Internet | Application",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
             }
           },
           {
             "position": {
               "x": 40,
-              "y": 260
+              "y": 280
             },
             "size": {
-              "width": 160,
+              "width": 150,
               "height": 80
             },
             "attrs": {
               "text": {
                 "text": "User / Browser"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "shape": "actor",
-            "id": "884a8f30-68d4-4607-99c9-3d089bf79a8d",
-            "zIndex": 1,
+            "zIndex": 5,
+            "id": "93f3b4c1-b1f1-4bde-a314-8fe5ea0f8081",
             "data": {
               "type": "tm.Actor",
               "name": "User / Browser",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "isTrustBoundary": false,
-              "providesAuthentication": false,
-              "hasOpenThreats": false,
-              "threats": []
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "94f79f47-e240-4f3c-aca8-8f7cb8a1301b",
+                  "title": "Stored script steals the session cookie",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Script in a transfer memo runs in another user's browser.",
+                  "mitigation": "Output encoding (Jinja autoescape); Content-Security-Policy; HttpOnly cookie.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 7,
+                  "score": ""
+                }
+              ],
+              "providesAuthentication": false
             }
           },
           {
             "position": {
-              "x": 540,
-              "y": 240
+              "x": 390,
+              "y": 260
             },
             "size": {
-              "width": 120,
-              "height": 120
+              "width": 130,
+              "height": 130
             },
             "attrs": {
               "text": {
                 "text": "Flask web app"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "shape": "process",
-            "id": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5",
-            "zIndex": 1,
+            "zIndex": 5,
+            "id": "43599e45-38bb-47a5-a9e4-bf14857aad3e",
             "data": {
               "type": "tm.Process",
               "name": "Flask web app",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "isTrustBoundary": false,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "5c90a607-3fd9-4d0e-9955-8bea66d05a07",
+                  "title": "SQL injection bypasses login",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Attacker enters admin' -- as username so the password check is commented out and logs in as admin.",
+                  "mitigation": "Parameterised queries; username allow-list [a-z0-9_]{3,20}.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 1,
+                  "score": ""
+                },
+                {
+                  "id": "a9c76060-dd6b-4a91-b058-d020ef5fe1fb",
+                  "title": "Password guessing / credential stuffing",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Automated wordlist attack against /login.",
+                  "mitigation": "Argon2 hashing; lockout after 5 failures; per-IP rate limit (HTTP 429).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 2,
+                  "score": ""
+                },
+                {
+                  "id": "8664a282-0887-4680-9dd9-baec25960618",
+                  "title": "No record of who attempted what",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Without logs, attacks and failed logins cannot be traced.",
+                  "mitigation": "Structured JSON security log and detector alerts.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 3,
+                  "score": ""
+                },
+                {
+                  "id": "4feaf7e9-30e2-4bc6-8d2d-5b5b2817bd2f",
+                  "title": "Login flooding exhausts the server",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "High volume of login requests (Argon2 is CPU/memory heavy).",
+                  "mitigation": "Per-IP rate limiting (15 requests / 60 s).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 4,
+                  "score": ""
+                },
+                {
+                  "id": "a891621f-e89c-4233-a4f0-45e4cf23a69d",
+                  "title": "Attacker deliberately locks a victim's account",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Repeated wrong passwords for a known username cause lockout (side effect of the brute-force defence).",
+                  "mitigation": "Short 60 s lockout; alerting; MFA as future work.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 5,
+                  "score": ""
+                },
+                {
+                  "id": "c4e39643-3664-4952-9433-c4f7d3445ad4",
+                  "title": "Bypassed login yields the admin role",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "SQL injection logs the attacker in as admin.",
+                  "mitigation": "Parameterised query; session reset on login.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ],
               "privilegeLevel": "",
-              "hasOpenThreats": false,
-              "threats": []
+              "isWebApplication": true,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isALibrary": false
             }
           },
           {
             "position": {
-              "x": 870,
-              "y": 105
+              "x": 770,
+              "y": 100
             },
             "size": {
               "width": 160,
-              "height": 80
+              "height": 70
             },
             "attrs": {
               "text": {
                 "text": "SQLite database"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "shape": "store",
-            "id": "15d72ff2-67c1-4b0a-bda6-58439f59929e",
-            "zIndex": 1,
+            "zIndex": 5,
+            "id": "51bc78b0-54ff-4501-93f4-5bbc317d86c3",
             "data": {
               "type": "tm.Store",
               "name": "SQLite database",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "isTrustBoundary": false,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "8c395579-45e5-4178-ad55-4f7765319924",
+                  "title": "UNION query dumps the users table",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Injected UNION SELECT returns usernames and passwords through /search.",
+                  "mitigation": "Parameterised query; hashed passwords; read-only connection.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 9,
+                  "score": ""
+                }
+              ],
               "isALog": false,
-              "storesCredentials": false,
               "isEncrypted": false,
               "isSigned": false,
-              "hasOpenThreats": false,
-              "threats": []
+              "storesCredentials": true,
+              "storesInventory": false
             }
           },
           {
             "position": {
-              "x": 890,
-              "y": 395
+              "x": 780,
+              "y": 460
             },
             "size": {
-              "width": 120,
-              "height": 120
+              "width": 130,
+              "height": 130
             },
             "attrs": {
               "text": {
                 "text": "OS shell (export)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "shape": "process",
-            "id": "3fec0b5f-3c90-4168-b807-c04864e7e964",
-            "zIndex": 1,
+            "zIndex": 5,
+            "id": "d074a84b-8a8a-4f57-840e-efa9f239c9b8",
             "data": {
               "type": "tm.Process",
               "name": "OS shell (export)",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "isTrustBoundary": false,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "073f2865-f82a-4a9a-b7c2-eaf4fb85827e",
+                  "title": "Command injection runs code as the app's OS user",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Shell executes attacker-supplied commands with the web app's privileges.",
+                  "mitigation": "No shell; input allow-list; timeout.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 12,
+                  "score": ""
+                }
+              ],
               "privilegeLevel": "",
-              "hasOpenThreats": false,
-              "threats": []
+              "isWebApplication": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isALibrary": false
             }
           },
           {
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "visible": true,
             "shape": "flow",
-            "id": "299c730d-657c-43ea-ad33-56c9afc2ea50",
             "zIndex": 10,
-            "source": {
-              "cell": "884a8f30-68d4-4607-99c9-3d089bf79a8d"
-            },
-            "target": {
-              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
-            },
+            "id": "35636890-82a3-498e-bca4-b16a98e459e1",
+            "width": 200,
+            "height": 100,
+            "connector": "smooth",
             "vertices": [
               {
-                "x": 390,
-                "y": 200
+                "x": 300,
+                "y": 250
               }
             ],
+            "source": {
+              "cell": "93f3b4c1-b1f1-4bde-a314-8fe5ea0f8081"
+            },
+            "target": {
+              "cell": "43599e45-38bb-47a5-a9e4-bf14857aad3e"
+            },
             "labels": [
               {
+                "position": {
+                  "distance": 0.72
+                },
                 "attrs": {
                   "label": {
                     "text": "HTTP request (login, search, transfer, export)"
                   }
-                },
-                "position": 0.62
+                }
               }
             ],
-            "connector": "smooth",
             "data": {
               "type": "tm.Flow",
               "name": "HTTP request (login, search, transfer, export)",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "isTrustBoundary": false,
+              "protocol": "",
+              "isBidirectional": false,
               "isEncrypted": false,
-              "isPublicNetwork": true,
-              "protocol": "HTTP",
+              "isPublicNetwork": false,
               "hasOpenThreats": false,
               "threats": []
             }
           },
           {
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "visible": true,
             "shape": "flow",
-            "id": "53f5d7ad-316c-4954-963b-ea5e176e0113",
             "zIndex": 10,
-            "source": {
-              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
-            },
-            "target": {
-              "cell": "884a8f30-68d4-4607-99c9-3d089bf79a8d"
-            },
+            "id": "80a3b50f-e378-4558-815a-d1df0638b9ae",
+            "width": 200,
+            "height": 100,
+            "connector": "smooth",
             "vertices": [
               {
-                "x": 390,
+                "x": 300,
                 "y": 400
               }
             ],
+            "source": {
+              "cell": "43599e45-38bb-47a5-a9e4-bf14857aad3e"
+            },
+            "target": {
+              "cell": "93f3b4c1-b1f1-4bde-a314-8fe5ea0f8081"
+            },
             "labels": [
               {
+                "position": {
+                  "distance": 0.72
+                },
                 "attrs": {
                   "label": {
                     "text": "HTTP response"
                   }
-                },
-                "position": 0.38
+                }
               }
             ],
-            "connector": "smooth",
             "data": {
               "type": "tm.Flow",
               "name": "HTTP response",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "isTrustBoundary": false,
+              "protocol": "",
+              "isBidirectional": false,
               "isEncrypted": false,
-              "isPublicNetwork": true,
-              "protocol": "HTTP",
-              "hasOpenThreats": false,
-              "threats": []
+              "isPublicNetwork": false,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "df7a686e-e37c-4ec3-a3ca-e43e3afbf4a1",
+                  "title": "Verbose SQL errors reveal the schema",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Detailed error messages returned to the client.",
+                  "mitigation": "Generic error messages; details only in server log.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ]
             }
           },
           {
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "visible": true,
             "shape": "flow",
-            "id": "ed30860a-3579-4455-9848-65e1a2d5280a",
             "zIndex": 10,
-            "source": {
-              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
-            },
-            "target": {
-              "cell": "15d72ff2-67c1-4b0a-bda6-58439f59929e"
-            },
+            "id": "64c8d7be-b133-4cf9-a60b-4f302bdc7c52",
+            "width": 200,
+            "height": 100,
+            "connector": "smooth",
             "vertices": [
               {
-                "x": 730,
-                "y": 140
+                "x": 600,
+                "y": 160
               }
             ],
+            "source": {
+              "cell": "43599e45-38bb-47a5-a9e4-bf14857aad3e"
+            },
+            "target": {
+              "cell": "51bc78b0-54ff-4501-93f4-5bbc317d86c3"
+            },
             "labels": [
               {
+                "position": {
+                  "distance": 0.5
+                },
                 "attrs": {
                   "label": {
                     "text": "SQL query"
                   }
-                },
-                "position": 0.5
+                }
               }
             ],
-            "connector": "smooth",
             "data": {
               "type": "tm.Flow",
               "name": "SQL query",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "isTrustBoundary": false,
+              "protocol": "",
+              "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
-              "protocol": "",
-              "hasOpenThreats": false,
-              "threats": []
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "3e9e3c2d-5dbf-4d85-bf1e-739f42099550",
+                  "title": "Injected SQL modifies balances or transactions",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Attacker-controlled SQL changes stored data.",
+                  "mitigation": "Parameterised queries; read-only DB connection for reads; least privilege.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                }
+              ]
             }
           },
           {
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "visible": true,
             "shape": "flow",
-            "id": "35164689-39e8-4d0c-bb70-1fe200a4f676",
             "zIndex": 10,
-            "source": {
-              "cell": "15d72ff2-67c1-4b0a-bda6-58439f59929e"
-            },
-            "target": {
-              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
-            },
+            "id": "44114cbd-7cf2-4202-95dd-5e83e083530b",
+            "width": 200,
+            "height": 100,
+            "connector": "smooth",
             "vertices": [
               {
-                "x": 760,
-                "y": 235
+                "x": 640,
+                "y": 270
               }
             ],
+            "source": {
+              "cell": "51bc78b0-54ff-4501-93f4-5bbc317d86c3"
+            },
+            "target": {
+              "cell": "43599e45-38bb-47a5-a9e4-bf14857aad3e"
+            },
             "labels": [
               {
+                "position": {
+                  "distance": 0.5
+                },
                 "attrs": {
                   "label": {
                     "text": "Query result"
                   }
-                },
-                "position": 0.5
+                }
               }
             ],
-            "connector": "smooth",
             "data": {
               "type": "tm.Flow",
               "name": "Query result",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "isTrustBoundary": false,
+              "protocol": "",
+              "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
-              "protocol": "",
               "hasOpenThreats": false,
               "threats": []
             }
           },
           {
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "visible": true,
             "shape": "flow",
-            "id": "8bf10949-94d9-4df6-925a-13e81dfc71e2",
             "zIndex": 10,
-            "source": {
-              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
-            },
-            "target": {
-              "cell": "3fec0b5f-3c90-4168-b807-c04864e7e964"
-            },
+            "id": "e89cfca4-8f43-4751-b9c6-e765650a304a",
+            "width": 200,
+            "height": 100,
+            "connector": "smooth",
             "vertices": [
               {
-                "x": 760,
-                "y": 365
+                "x": 600,
+                "y": 520
               }
             ],
+            "source": {
+              "cell": "43599e45-38bb-47a5-a9e4-bf14857aad3e"
+            },
+            "target": {
+              "cell": "d074a84b-8a8a-4f57-840e-efa9f239c9b8"
+            },
             "labels": [
               {
+                "position": {
+                  "distance": 0.5
+                },
                 "attrs": {
                   "label": {
                     "text": "Shell command"
                   }
-                },
-                "position": 0.5
+                }
               }
             ],
-            "connector": "smooth",
             "data": {
               "type": "tm.Flow",
               "name": "Shell command",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "isTrustBoundary": false,
+              "protocol": "",
+              "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
-              "protocol": "",
-              "hasOpenThreats": false,
-              "threats": []
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "98ab336d-e01f-4fd3-93af-e4d064622d8d",
+                  "title": "Injected shell command alters files on the server",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Input such as ; echo ... is executed by the shell in /export.",
+                  "mitigation": "subprocess with argument list and shell=False; allow-list on account name.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 11,
+                  "score": ""
+                }
+              ]
             }
           },
           {
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                }
+              }
+            },
+            "visible": true,
             "shape": "flow",
-            "id": "15a4f82e-218b-4cf8-851e-fdc1dc823417",
             "zIndex": 10,
-            "source": {
-              "cell": "3fec0b5f-3c90-4168-b807-c04864e7e964"
-            },
-            "target": {
-              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
-            },
+            "id": "cc04b5d4-efa0-42f0-967a-0ff99665007b",
+            "width": 200,
+            "height": 100,
+            "connector": "smooth",
             "vertices": [
               {
-                "x": 730,
-                "y": 465
+                "x": 660,
+                "y": 430
               }
             ],
+            "source": {
+              "cell": "d074a84b-8a8a-4f57-840e-efa9f239c9b8"
+            },
+            "target": {
+              "cell": "43599e45-38bb-47a5-a9e4-bf14857aad3e"
+            },
             "labels": [
               {
+                "position": {
+                  "distance": 0.5
+                },
                 "attrs": {
                   "label": {
                     "text": "Command output"
                   }
-                },
-                "position": 0.5
+                }
               }
             ],
-            "connector": "smooth",
             "data": {
               "type": "tm.Flow",
               "name": "Command output",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
-              "isTrustBoundary": false,
+              "protocol": "",
+              "isBidirectional": false,
               "isEncrypted": false,
               "isPublicNetwork": false,
-              "protocol": "",
               "hasOpenThreats": false,
               "threats": []
-            }
-          },
-          {
-            "shape": "trust-boundary-curve",
-            "id": "d75c831d-f828-4f87-b881-3a3393963252",
-            "zIndex": 5,
-            "source": {
-              "x": 245,
-              "y": 40
-            },
-            "target": {
-              "x": 245,
-              "y": 560
-            },
-            "labels": [
-              "Internet | Application"
-            ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Boundary",
-              "name": "Internet | Application",
-              "description": "",
-              "isTrustBoundary": true
             }
           }
         ]
@@ -463,6 +809,6 @@
     ],
     "diagramTop": 1,
     "reviewer": "",
-    "threatTop": 0
+    "threatTop": 12
   }
 }
