@@ -18,7 +18,57 @@
         "cells": [
           {
             "position": {
-              "x": 60,
+              "x": 820,
+              "y": 50
+            },
+            "size": {
+              "width": 260,
+              "height": 170
+            },
+            "attrs": {
+              "headerText": {
+                "text": "Application | Database"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "1b5fffe0-c640-4df4-93a0-41f2fb76cf2b",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Application | Database",
+              "description": "",
+              "isTrustBoundary": true
+            }
+          },
+          {
+            "position": {
+              "x": 820,
+              "y": 350
+            },
+            "size": {
+              "width": 260,
+              "height": 190
+            },
+            "attrs": {
+              "headerText": {
+                "text": "Application | Operating system"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "6dd5fadb-e9c3-4556-ad6a-727f8ad7c561",
+            "zIndex": 0,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Application | Operating system",
+              "description": "",
+              "isTrustBoundary": true
+            }
+          },
+          {
+            "position": {
+              "x": 40,
               "y": 260
             },
             "size": {
@@ -32,7 +82,7 @@
             },
             "visible": true,
             "shape": "actor",
-            "id": "1af40c9c-b279-44a3-8c89-3b66811c42cf",
+            "id": "884a8f30-68d4-4607-99c9-3d089bf79a8d",
             "zIndex": 1,
             "data": {
               "type": "tm.Actor",
@@ -48,7 +98,7 @@
           },
           {
             "position": {
-              "x": 480,
+              "x": 540,
               "y": 240
             },
             "size": {
@@ -62,7 +112,7 @@
             },
             "visible": true,
             "shape": "process",
-            "id": "fe7f934d-da93-408a-9c0a-56e345a11b20",
+            "id": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5",
             "zIndex": 1,
             "data": {
               "type": "tm.Process",
@@ -78,8 +128,8 @@
           },
           {
             "position": {
-              "x": 920,
-              "y": 90
+              "x": 870,
+              "y": 105
             },
             "size": {
               "width": 160,
@@ -92,7 +142,7 @@
             },
             "visible": true,
             "shape": "store",
-            "id": "0be9c586-ad4f-4ce1-a2b4-90386c7f5a6a",
+            "id": "15d72ff2-67c1-4b0a-bda6-58439f59929e",
             "zIndex": 1,
             "data": {
               "type": "tm.Store",
@@ -111,8 +161,8 @@
           },
           {
             "position": {
-              "x": 940,
-              "y": 390
+              "x": 890,
+              "y": 395
             },
             "size": {
               "width": 120,
@@ -125,7 +175,7 @@
             },
             "visible": true,
             "shape": "process",
-            "id": "7d9bd196-4a29-41a0-929c-7fb012d02d56",
+            "id": "3fec0b5f-3c90-4168-b807-c04864e7e964",
             "zIndex": 1,
             "data": {
               "type": "tm.Process",
@@ -141,22 +191,29 @@
           },
           {
             "shape": "flow",
-            "id": "979623f6-6bf2-4920-815a-1475a4194793",
+            "id": "299c730d-657c-43ea-ad33-56c9afc2ea50",
             "zIndex": 10,
             "source": {
-              "cell": "1af40c9c-b279-44a3-8c89-3b66811c42cf"
+              "cell": "884a8f30-68d4-4607-99c9-3d089bf79a8d"
             },
             "target": {
-              "cell": "fe7f934d-da93-408a-9c0a-56e345a11b20"
+              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
             },
             "vertices": [
               {
-                "x": 350,
-                "y": 215
+                "x": 390,
+                "y": 200
               }
             ],
             "labels": [
-              "HTTP request (login, search, transfer, export)"
+              {
+                "attrs": {
+                  "label": {
+                    "text": "HTTP request (login, search, transfer, export)"
+                  }
+                },
+                "position": 0.62
+              }
             ],
             "connector": "smooth",
             "data": {
@@ -175,22 +232,29 @@
           },
           {
             "shape": "flow",
-            "id": "b8f77494-c83b-4d3c-a130-0c9374ae05b7",
+            "id": "53f5d7ad-316c-4954-963b-ea5e176e0113",
             "zIndex": 10,
             "source": {
-              "cell": "fe7f934d-da93-408a-9c0a-56e345a11b20"
+              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
             },
             "target": {
-              "cell": "1af40c9c-b279-44a3-8c89-3b66811c42cf"
+              "cell": "884a8f30-68d4-4607-99c9-3d089bf79a8d"
             },
             "vertices": [
               {
-                "x": 350,
-                "y": 385
+                "x": 390,
+                "y": 400
               }
             ],
             "labels": [
-              "HTTP response"
+              {
+                "attrs": {
+                  "label": {
+                    "text": "HTTP response"
+                  }
+                },
+                "position": 0.38
+              }
             ],
             "connector": "smooth",
             "data": {
@@ -209,22 +273,29 @@
           },
           {
             "shape": "flow",
-            "id": "4f35cabb-0707-4596-a7f0-993d5cee0035",
+            "id": "ed30860a-3579-4455-9848-65e1a2d5280a",
             "zIndex": 10,
             "source": {
-              "cell": "fe7f934d-da93-408a-9c0a-56e345a11b20"
+              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
             },
             "target": {
-              "cell": "0be9c586-ad4f-4ce1-a2b4-90386c7f5a6a"
+              "cell": "15d72ff2-67c1-4b0a-bda6-58439f59929e"
             },
             "vertices": [
               {
                 "x": 730,
-                "y": 110
+                "y": 140
               }
             ],
             "labels": [
-              "SQL query"
+              {
+                "attrs": {
+                  "label": {
+                    "text": "SQL query"
+                  }
+                },
+                "position": 0.5
+              }
             ],
             "connector": "smooth",
             "data": {
@@ -243,22 +314,29 @@
           },
           {
             "shape": "flow",
-            "id": "7bcd1e00-6695-4cca-9239-8b197e608fb5",
+            "id": "35164689-39e8-4d0c-bb70-1fe200a4f676",
             "zIndex": 10,
             "source": {
-              "cell": "0be9c586-ad4f-4ce1-a2b4-90386c7f5a6a"
+              "cell": "15d72ff2-67c1-4b0a-bda6-58439f59929e"
             },
             "target": {
-              "cell": "fe7f934d-da93-408a-9c0a-56e345a11b20"
+              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
             },
             "vertices": [
               {
-                "x": 780,
-                "y": 240
+                "x": 760,
+                "y": 235
               }
             ],
             "labels": [
-              "Query result"
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Query result"
+                  }
+                },
+                "position": 0.5
+              }
             ],
             "connector": "smooth",
             "data": {
@@ -277,22 +355,29 @@
           },
           {
             "shape": "flow",
-            "id": "b04472b6-56b7-44f0-b3f4-ab912de12477",
+            "id": "8bf10949-94d9-4df6-925a-13e81dfc71e2",
             "zIndex": 10,
             "source": {
-              "cell": "fe7f934d-da93-408a-9c0a-56e345a11b20"
+              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
             },
             "target": {
-              "cell": "7d9bd196-4a29-41a0-929c-7fb012d02d56"
+              "cell": "3fec0b5f-3c90-4168-b807-c04864e7e964"
             },
             "vertices": [
               {
-                "x": 780,
-                "y": 360
+                "x": 760,
+                "y": 365
               }
             ],
             "labels": [
-              "Shell command"
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Shell command"
+                  }
+                },
+                "position": 0.5
+              }
             ],
             "connector": "smooth",
             "data": {
@@ -311,22 +396,29 @@
           },
           {
             "shape": "flow",
-            "id": "3602e9c6-64de-4e3f-a150-5f109838f208",
+            "id": "15a4f82e-218b-4cf8-851e-fdc1dc823417",
             "zIndex": 10,
             "source": {
-              "cell": "7d9bd196-4a29-41a0-929c-7fb012d02d56"
+              "cell": "3fec0b5f-3c90-4168-b807-c04864e7e964"
             },
             "target": {
-              "cell": "fe7f934d-da93-408a-9c0a-56e345a11b20"
+              "cell": "68e35a16-1cbf-4d6e-af53-4e67a6cc9cc5"
             },
             "vertices": [
               {
                 "x": 730,
-                "y": 490
+                "y": 465
               }
             ],
             "labels": [
-              "Command output"
+              {
+                "attrs": {
+                  "label": {
+                    "text": "Command output"
+                  }
+                },
+                "position": 0.5
+              }
             ],
             "connector": "smooth",
             "data": {
@@ -345,15 +437,15 @@
           },
           {
             "shape": "trust-boundary-curve",
-            "id": "ee3ecb8f-7882-4858-b31c-44b0e122ba19",
-            "zIndex": 10,
+            "id": "d75c831d-f828-4f87-b881-3a3393963252",
+            "zIndex": 5,
             "source": {
-              "x": 350,
-              "y": 110
+              "x": 245,
+              "y": 40
             },
             "target": {
-              "x": 350,
-              "y": 490
+              "x": 245,
+              "y": 560
             },
             "labels": [
               "Internet | Application"
@@ -362,52 +454,6 @@
             "data": {
               "type": "tm.Boundary",
               "name": "Internet | Application",
-              "description": "",
-              "isTrustBoundary": true
-            }
-          },
-          {
-            "shape": "trust-boundary-curve",
-            "id": "e689b296-8569-4293-8400-f0c1be049a29",
-            "zIndex": 10,
-            "source": {
-              "x": 720,
-              "y": 40
-            },
-            "target": {
-              "x": 830,
-              "y": 290
-            },
-            "labels": [
-              "Application | Database"
-            ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Boundary",
-              "name": "Application | Database",
-              "description": "",
-              "isTrustBoundary": true
-            }
-          },
-          {
-            "shape": "trust-boundary-curve",
-            "id": "4598843c-d8cb-4cf0-98ba-afad3b00d098",
-            "zIndex": 10,
-            "source": {
-              "x": 830,
-              "y": 310
-            },
-            "target": {
-              "x": 720,
-              "y": 560
-            },
-            "labels": [
-              "Application | Operating system"
-            ],
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Boundary",
-              "name": "Application | Operating system",
               "description": "",
               "isTrustBoundary": true
             }
