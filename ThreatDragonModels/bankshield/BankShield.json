@@ -1,0 +1,422 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "BankShield",
+    "owner": "Le Ba Khanh Hoang",
+    "description": "STRIDE threat model for BankShield web application.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [],
+    "diagrams": [
+      {
+        "version": "2.6.2",
+        "title": "BankShield STRIDE",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "diagramType": "STRIDE",
+        "id": 0,
+        "cells": [
+          {
+            "position": {
+              "x": 80,
+              "y": 240
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "User / Browser"
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "358df092-9e1a-4ddf-a75f-2b250a91906d",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Actor",
+              "name": "User / Browser",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "providesAuthentication": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 450,
+              "y": 230
+            },
+            "size": {
+              "width": 120,
+              "height": 120
+            },
+            "attrs": {
+              "text": {
+                "text": "Flask web app"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "36d2ff1b-678a-432d-b871-e7d13b9b9fd5",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "Flask web app",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "privilegeLevel": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 830,
+              "y": 110
+            },
+            "size": {
+              "width": 160,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "SQLite database"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "c4287a5e-db6f-4e4d-b62a-127a8ed14c93",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Store",
+              "name": "SQLite database",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 850,
+              "y": 360
+            },
+            "size": {
+              "width": 120,
+              "height": 120
+            },
+            "attrs": {
+              "text": {
+                "text": "OS shell (export)"
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "0fcf6b21-c23d-402c-8058-f06118b3bdec",
+            "zIndex": 1,
+            "data": {
+              "type": "tm.Process",
+              "name": "OS shell (export)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "privilegeLevel": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "57f5b350-5a7c-478f-99b2-fde4fb1f6925",
+            "zIndex": 10,
+            "source": {
+              "cell": "358df092-9e1a-4ddf-a75f-2b250a91906d"
+            },
+            "target": {
+              "cell": "36d2ff1b-678a-432d-b871-e7d13b9b9fd5"
+            },
+            "vertices": [
+              {
+                "x": 345,
+                "y": 220
+              }
+            ],
+            "labels": [
+              "HTTP request (login, search, transfer, export)"
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP request (login, search, transfer, export)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "264ca238-abb5-4f65-b9ca-7dab1f977d05",
+            "zIndex": 10,
+            "source": {
+              "cell": "36d2ff1b-678a-432d-b871-e7d13b9b9fd5"
+            },
+            "target": {
+              "cell": "358df092-9e1a-4ddf-a75f-2b250a91906d"
+            },
+            "vertices": [
+              {
+                "x": 345,
+                "y": 340
+              }
+            ],
+            "labels": [
+              "HTTP response"
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "HTTP response",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "HTTP",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "789134b3-7275-43bc-8a30-9df0f8b0d5a8",
+            "zIndex": 10,
+            "source": {
+              "cell": "36d2ff1b-678a-432d-b871-e7d13b9b9fd5"
+            },
+            "target": {
+              "cell": "c4287a5e-db6f-4e4d-b62a-127a8ed14c93"
+            },
+            "vertices": [
+              {
+                "x": 700,
+                "y": 150
+              }
+            ],
+            "labels": [
+              "SQL query"
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "SQL query",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "325c003a-8b72-458f-a607-d14ba40f0133",
+            "zIndex": 10,
+            "source": {
+              "cell": "c4287a5e-db6f-4e4d-b62a-127a8ed14c93"
+            },
+            "target": {
+              "cell": "36d2ff1b-678a-432d-b871-e7d13b9b9fd5"
+            },
+            "vertices": [
+              {
+                "x": 730,
+                "y": 240
+              }
+            ],
+            "labels": [
+              "Query result"
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Query result",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "43193519-f861-4705-9dac-b77d3d233753",
+            "zIndex": 10,
+            "source": {
+              "cell": "36d2ff1b-678a-432d-b871-e7d13b9b9fd5"
+            },
+            "target": {
+              "cell": "0fcf6b21-c23d-402c-8058-f06118b3bdec"
+            },
+            "vertices": [
+              {
+                "x": 730,
+                "y": 340
+              }
+            ],
+            "labels": [
+              "Shell command"
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Shell command",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "c8fd0660-5805-4e2c-87d6-435274ba6abb",
+            "zIndex": 10,
+            "source": {
+              "cell": "0fcf6b21-c23d-402c-8058-f06118b3bdec"
+            },
+            "target": {
+              "cell": "36d2ff1b-678a-432d-b871-e7d13b9b9fd5"
+            },
+            "vertices": [
+              {
+                "x": 690,
+                "y": 430
+              }
+            ],
+            "labels": [
+              "Command output"
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Command output",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "id": "99726f3a-9449-4cd3-93fb-346565869a1b",
+            "zIndex": 10,
+            "source": {
+              "x": 345,
+              "y": 130
+            },
+            "target": {
+              "x": 345,
+              "y": 430
+            },
+            "labels": [
+              "Internet | Application"
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Internet | Application",
+              "description": "",
+              "isTrustBoundary": true
+            }
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "id": "32bd6075-e82c-4b20-b258-97e12d184f1e",
+            "zIndex": 10,
+            "source": {
+              "x": 660,
+              "y": 80
+            },
+            "target": {
+              "x": 770,
+              "y": 270
+            },
+            "labels": [
+              "Application | Database"
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Application | Database",
+              "description": "",
+              "isTrustBoundary": true
+            }
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "id": "02bdc5b7-2991-40d2-bbfb-5856a774a7e7",
+            "zIndex": 10,
+            "source": {
+              "x": 770,
+              "y": 300
+            },
+            "target": {
+              "x": 660,
+              "y": 490
+            },
+            "labels": [
+              "Application | Operating system"
+            ],
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "Application | Operating system",
+              "description": "",
+              "isTrustBoundary": true
+            }
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 0
+  }
+}
