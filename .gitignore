@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.db
+security.log
+alerts.log
+run_output.txt
