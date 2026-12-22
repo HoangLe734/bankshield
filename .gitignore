@@ -4,3 +4,4 @@ __pycache__/
 security.log
 alerts.log
 run_output.txt
+security.log.sha256
